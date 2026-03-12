@@ -2,3 +2,4 @@ Flask
 flask-pymongo
 python-dotenv
 PyJWT
+flask_cors

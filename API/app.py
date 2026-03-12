@@ -4,10 +4,12 @@ from flask_pymongo import PyMongo
 from dotenv import load_dotenv
 import jwt
 import model
+from flask_cors import CORS
 
 load_dotenv()
 
 app = Flask(__name__)
+CORS(app)  # enables cross-origin requests
 app.config["MONGO_URI"] = os.getenv("MONGO_URI")
 SECRET_KEY = os.getenv("SECRET_KEY", "supersecretkey")
 
@@ -74,4 +76,4 @@ def logout():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True, port=5001)
